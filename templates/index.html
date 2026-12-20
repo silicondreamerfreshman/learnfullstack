@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block body %}
+<section class="hero"><h1>Find & join campus events</h1>
+<p>Browse upcoming events and reserve your seat in one click.</p></section>
+<div id="list" class="grid"><p class="muted">Loading events…</p></div>
+<script>
+fetch("/api/events/").then(r=>r.json()).then(d=>{
+  const el=document.getElementById("list");
+  if(!d.events.length){el.innerHTML="<p class='muted'>No events yet.</p>";return;}
+  el.innerHTML=d.events.map(e=>`<article class="card">
+    <div class="date">${e.date}</div><h3>${e.title}</h3>
+    <div class="meta">📍 ${e.location}</div>
+    <div class="seats">${e.taken}/${e.seats} seats taken</div>
+    <button class="btn" onclick="join(${e.id})">Register</button></article>`).join("");
+});
+function join(id){
+  fetch(`/api/events/${id}/register/`,{method:"POST",headers:{"X-CSRFToken":csrf()}})
+   .then(r=>{if(r.status==403){location.href="/login/";return null;}return r.json();})
+   .then(d=>{if(d&&d.ok){alert("Registered! Seats taken: "+d.taken);location.reload();}});
+}
+function csrf(){return document.cookie.split("; ").find(c=>c.startsWith("csrftoken="))?.split("=")[1]||"";}
+</script>{% endblock %}

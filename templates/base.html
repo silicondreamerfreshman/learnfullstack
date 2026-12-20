@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>EventHub</title>
+<link rel="stylesheet" href="/static/style.css"></head><body>
+<header class="nav"><a class="logo" href="/">Event<span>Hub</span></a>
+<nav>
+  <a href="/">Events</a>
+  {% if user.is_authenticated %}<a href="/my/">My Registrations</a>
+    {% if user.is_staff %}<a href="/manage/">Manage</a>{% endif %}
+    <span class="who">👤 {{ user.username }}</span><a class="btn ghost" href="/logout/">Logout</a>
+  {% else %}<a href="/login/">Login</a><a class="btn" href="/register/">Sign up</a>{% endif %}
+</nav></header><main>{% block body %}{% endblock %}</main>
+<footer>EventHub — a CST304 demo app · Django + MySQL</footer></body></html>
