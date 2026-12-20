@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}
+<h2 class="ph">My Registrations</h2>
+<div class="grid">{% for r in regs %}<article class="card">
+<div class="date">{{ r.event.date }}</div><h3>{{ r.event.title }}</h3>
+<div class="meta">📍 {{ r.event.location }}</div></article>
+{% empty %}<p class="muted">You have not registered for any event yet.</p>{% endfor %}</div>{% endblock %}
