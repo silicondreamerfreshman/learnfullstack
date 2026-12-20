@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block body %}
+<h2 class="ph">Manage events <span class="muted">(admin)</span></h2>
+<div class="cols"><form method="post" class="panel">{% csrf_token %}
+  <h3>Add event</h3>
+  <label>Title<input name="title" required></label>
+  <label>Description<textarea name="description" rows="3" required></textarea></label>
+  <label>Location<input name="location" required></label>
+  <label>Date<input name="date" type="date" required></label>
+  <label>Seats<input name="seats" type="number" value="50" required></label>
+  <button class="btn block">Create event</button></form>
+<div class="panel"><h3>All events</h3><table class="tb">
+<tr><th>Title</th><th>Date</th><th>Seats</th></tr>
+{% for e in events %}<tr><td>{{ e.title }}</td><td>{{ e.date }}</td><td>{{ e.registrations.count }}/{{ e.seats }}</td></tr>{% endfor %}
+</table></div></div>{% endblock %}
