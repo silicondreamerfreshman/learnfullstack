@@ -1,0 +1,4 @@
+[
+  { "id": 1, "title": "Tech Talk: AI Basics", "location": "Room A1", "date": "12 Dec", "seats": 30 },
+  { "id": 2, "title": "Web Dev Workshop", "location": "Lab 2", "date": "18 Dec", "seats": 25 }
+]

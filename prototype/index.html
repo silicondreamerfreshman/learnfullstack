@@ -1,28 +1,19 @@
 <!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>EventHub — prototype</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EventHub — prototype</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-    <header class="nav">
-        <a class="logo" href="#">Event<span>Hub</span></a>
-        <nav><a href="#">Events</a> <a href="#">Login</a></nav>
-    </header>
-    <main>
-        <div class="grid">
-            <article class="card">
-                <div class="date">12 Dec</div>
-                <h3>Tech Talk: AI Basics</h3>
-                <p class="loc">Room A1 &middot; 30 seats</p>
-                <button class="btn">Register</button>
-            </article>
-        </div>
-    </main>
+  <header class="nav">
+    <a class="logo" href="#">Event<span>Hub</span></a>
+    <nav><a href="#">Events</a> <a href="#">Login</a></nav>
+  </header>
+  <main>
+    <div id="list" class="grid"><p>Loading events…</p></div>
+  </main>
+  <script src="app.js"></script>
 </body>
-
 </html>
